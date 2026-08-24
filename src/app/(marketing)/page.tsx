@@ -1,58 +1,51 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 
-import { Container } from '@/components/layout/container'
-import { Section } from '@/components/layout/section'
-import { Stack } from '@/components/layout/stack'
-import { LayoutPage } from '@/components/cms/layout-page'
+import { HomePageView } from '@/components/home/home-page'
 import { SiteShell } from '@/components/shell/site-shell'
-import { Button } from '@/components/ui/button'
-import { getPageByRoutePath } from '@/lib/cms/fetch'
-import { metadataForLayoutDocument } from '@/lib/cms/layout-route'
+import { AGENCY } from '@/config/agency'
 
 export const revalidate = 300
 
 export async function generateMetadata(): Promise<Metadata> {
-  const page = await getPageByRoutePath('/')
-  if (page && page._status === 'published') {
-    return metadataForLayoutDocument({
-      document: page,
-      path: '/',
-      getTitle: (doc) => doc.title,
-      getDescription: () => 'GenMedha Hub — digital agency for commerce and product engineering.',
-      getSeo: (doc) => doc.seo,
-    })
-  }
-
   return {
-    title: 'GenMedha Hub',
-    description: 'Platform baseline is up. Design system tokens, primitives, and global shell are live.',
+    title: 'Digital experiences, engineered for growth',
+    description:
+      'GenMedha is a digital technology and transformation partner. We design and engineer websites, products, mobile apps, commerce platforms, and intelligent systems.',
+    alternates: { canonical: '/' },
+    openGraph: {
+      title: 'GenMedha — digital experiences, engineered for growth',
+      description:
+        'Websites, mobile apps, commerce platforms, and intelligent systems — engineered for companies that need the work to last.',
+    },
   }
 }
 
-export default async function HomePage() {
-  const page = await getPageByRoutePath('/')
+const organizationJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: AGENCY.name,
+  legalName: AGENCY.legalName,
+  url: 'https://genmedha.in',
+  email: AGENCY.email,
+  telephone: AGENCY.phone,
+  sameAs: [AGENCY.sisterSite.href],
+  address: [
+    {
+      '@type': 'PostalAddress',
+      streetAddress: AGENCY.offices.corporate,
+      addressCountry: 'IN',
+    },
+  ],
+}
 
-  if (page && page._status === 'published') {
-    return <LayoutPage layout={page.layout} breadcrumbs={[{ label: 'Home', href: '/' }]} />
-  }
-
+export default function HomePage() {
   return (
     <SiteShell>
-      <Section spacing="lg">
-        <Container>
-          <Stack gap="6" className="items-start">
-            <h1 className="text-4xl font-bold tracking-tight">GenMedha Hub</h1>
-            <p className="text-muted-foreground max-w-xl text-lg">
-              CMS homepage not seeded yet. Publish a Page with routePath &quot;/&quot; in admin, or run the seed
-              script after Phase 3.
-            </p>
-            <Button variant="cta-primary" asChild>
-              <Link href="/dev/catalog">View design catalog</Link>
-            </Button>
-          </Stack>
-        </Container>
-      </Section>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+      />
+      <HomePageView />
     </SiteShell>
   )
 }

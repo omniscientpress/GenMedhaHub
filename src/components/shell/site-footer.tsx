@@ -1,92 +1,82 @@
 import Link from 'next/link'
 
 import { Container } from '@/components/layout/container'
+import { AGENCY } from '@/config/agency'
 import type { ShellContent } from '@/lib/cms/navigation'
 import { cn } from '@/lib/utils'
 
-export function SiteFooter({ shell }: { shell: ShellContent }) {
-  const { brandName, footerColumns, marketsHref, marketsStrip, showTrustBadges, headerCtaHref, headerCtaLabel } =
-    shell
+function FooterLink({ href, label, external }: { href: string; label: string; external?: boolean }) {
+  const className =
+    'text-foreground/75 hover:text-foreground text-sm underline-offset-2 hover:underline'
+  if (external || href.startsWith('http') || href.startsWith('mailto:')) {
+    return (
+      <a
+        href={href}
+        className={className}
+        {...(href.startsWith('http') ? { rel: 'noopener noreferrer', target: '_blank' } : {})}
+      >
+        {label}
+      </a>
+    )
+  }
   return (
-    <footer className="border-t bg-muted/20" role="contentinfo">
-      <Container className="py-12">
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5">
-          {footerColumns.map((column) => (
-            <div key={column.heading}>
-              <h2 className="text-foreground mb-4 text-sm font-semibold tracking-wide uppercase">
-                {column.heading}
-              </h2>
-              {column.groups ? (
-                <div className="space-y-6">
-                  {column.groups.map((group) => (
-                    <div key={group.heading}>
-                      <h3 className="text-muted-foreground mb-2 text-xs font-medium tracking-wide uppercase">
-                        {group.heading}
-                      </h3>
-                      <ul className="space-y-2">
-                        {group.items.map((item) => (
-                          <li key={item.href}>
-                            <Link
-                              href={item.href}
-                              className="text-foreground/80 hover:text-foreground text-sm underline-offset-2 hover:underline"
-                            >
-                              {item.label}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <ul className="space-y-2">
+    <Link href={href} className={className}>
+      {label}
+    </Link>
+  )
+}
+
+export function SiteFooter({ shell }: { shell: ShellContent }) {
+  const { footerColumns } = shell
+  return (
+    <footer className="border-border/80 bg-background border-t" role="contentinfo">
+      <Container className="py-16">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <p className="text-lg font-semibold tracking-[0.12em]">GENMEDHA.</p>
+            <p className="text-muted-foreground mt-4 max-w-sm text-sm leading-relaxed">
+              A digital technology and transformation partner. We design, engineer, and grow
+              products — websites, apps, commerce platforms, and intelligent systems.
+            </p>
+            <p className="text-muted-foreground mt-6 text-sm">
+              {AGENCY.email}
+              <br />
+              Hyderabad · Vijayawada
+              <br />
+              India and international markets
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8">
+            {footerColumns.map((column) => (
+              <div key={column.heading}>
+                <h2 className="text-foreground mb-4 text-xs font-semibold tracking-[0.16em] uppercase">
+                  {column.heading}
+                </h2>
+                <ul className="space-y-2.5">
                   {column.items?.map((item) => (
                     <li key={item.href}>
-                      <Link
-                        href={item.href}
-                        className="text-foreground/80 hover:text-foreground text-sm underline-offset-2 hover:underline"
-                      >
-                        {item.label}
-                      </Link>
+                      <FooterLink href={item.href} label={item.label} external={item.external} />
                     </li>
                   ))}
                 </ul>
-              )}
-            </div>
-          ))}
-        </div>
-
-        <div className="border-border mt-10 border-t pt-6">
-          <p className="text-center text-sm">
-            <Link
-              href={marketsHref}
-              className="text-primary font-medium underline-offset-2 hover:underline"
-            >
-              {marketsStrip}
-            </Link>
-          </p>
-        </div>
-
-        {showTrustBadges ? (
-          <div className="mt-6 flex justify-center gap-4" aria-label="Trust badges">
-            {/* Trust strip renders partner badges once earned (ch. 4.2) */}
+              </div>
+            ))}
           </div>
-        ) : null}
+        </div>
 
-        <div className="text-muted-foreground mt-8 flex flex-col items-center justify-between gap-2 text-sm sm:flex-row">
+        <div className="text-muted-foreground mt-14 flex flex-col items-start justify-between gap-3 border-t pt-6 text-sm sm:flex-row sm:items-center">
           <p>
-            © {new Date().getFullYear()} {brandName} — a brand of GenMedha Solutions Private
-            Limited. All rights reserved.
+            © {new Date().getFullYear()} {AGENCY.legalName}. All rights reserved.
           </p>
-          <div className="flex gap-4">
+          <div className="flex flex-wrap gap-4">
             <Link href="/legal/privacy" className="hover:text-foreground underline-offset-2 hover:underline">
               Privacy
             </Link>
+            <Link href="/legal/terms" className="hover:text-foreground underline-offset-2 hover:underline">
+              Terms
+            </Link>
             <Link href="/legal/cookies" className="hover:text-foreground underline-offset-2 hover:underline">
               Cookies
-            </Link>
-            <Link href={headerCtaHref} className="hover:text-foreground underline-offset-2 hover:underline">
-              {headerCtaLabel}
             </Link>
           </div>
         </div>
@@ -95,7 +85,6 @@ export function SiteFooter({ shell }: { shell: ShellContent }) {
   )
 }
 
-/** Utility for catalog preview of footer trust strip state. */
 export function TrustStripPlaceholder({ show }: { show: boolean }) {
   return (
     <div
@@ -105,7 +94,7 @@ export function TrustStripPlaceholder({ show }: { show: boolean }) {
       )}
       aria-hidden={!show}
     >
-      {show ? 'Partner badges render here once earned.' : 'Trust strip hidden (showTrustBadges is false).'}
+      {show ? 'Partner badges render here once earned.' : 'No client logos until they are cleared to publish.'}
     </div>
   )
 }

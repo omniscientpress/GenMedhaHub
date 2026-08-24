@@ -1,32 +1,28 @@
 /**
  * Build-time site configuration.
- * CMS-backed values (navigation.primaryNav, cta-config) will replace these in a later phase.
  */
 
-/** Dismissible announcement — dated urgency only, never promotional (ch. 4.2). */
 export const announcementConfig = {
-  enabled: true,
-  message: 'Magento 2.4.5 security support ends 2026-08-11',
-  href: '/migrate/magento',
-  dismissKey: 'gmh-announcement-2026-magento-eol',
+  enabled: false,
+  message: '',
+  href: '/',
+  dismissKey: 'gmh-announcement-disabled',
 } as const
 
 export const ctaConfig = {
-  headerLabel: 'Book a call',
+  headerLabel: 'Start a project',
   headerHref: '/contact',
-  mobileLabel: 'Book a call',
+  mobileLabel: 'Start a project',
   mobileHref: '/contact',
-  /** Analytics event name for mobile sticky CTA (ch. 4.2 acceptance). */
   mobileEventName: 'cta_click',
   mobileEventPayload: { action: 'book-call' },
 } as const
 
 export const siteConfig = {
-  name: 'GenMedha Hub',
+  name: 'GenMedha',
   domain: 'genmedha.in',
-  /** Legacy domain — middleware 301s all traffic to domain (genmedha.in). */
   legacyDomain: 'genmedhahub.com',
-  marketsStrip: 'Serving India · USA · UAE & GCC',
-  marketsHref: '/markets',
+  marketsStrip: 'India and international markets',
+  marketsHref: '/',
   showTrustBadges: false,
 } as const

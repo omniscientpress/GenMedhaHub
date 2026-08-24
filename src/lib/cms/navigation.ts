@@ -50,20 +50,20 @@ export function resolveShellContent(
   siteSettings: SiteSetting | null,
   ctaHeader?: { label: string; href: string },
 ): ShellContent {
-  const bookCall = ctaHeader ?? { label: 'Book a call', href: '/contact' }
+  const bookCall = ctaHeader ?? { label: 'Start a project', href: '/contact' }
   const logo = isPopulatedMedia(siteSettings?.logo) ? siteSettings.logo : null
   const logoDark = isPopulatedMedia(siteSettings?.logoDark) ? siteSettings.logoDark : null
 
   return {
-    brandName: siteSettings?.brandName ?? 'GenMedha Hub',
+    brandName: siteSettings?.brandName ?? 'GenMedha',
     logoUrl: logoMediaUrl(logo),
     logoDarkUrl: logoMediaUrl(logoDark),
-    logoAlt: logo?.alt ?? siteSettings?.brandName ?? 'GenMedha Hub',
+    logoAlt: logo?.alt ?? siteSettings?.brandName ?? 'GenMedha',
     primaryNav: navigation ? cmsPrimaryNav(navigation) : fallbackNav,
     footerColumns: navigation ? cmsFooterColumns(navigation) : fallbackFooter,
     showTrustBadges: navigation?.showTrustBadges ?? false,
-    marketsStrip: navigation?.marketsStrip ?? 'Serving India · USA · UAE & GCC',
-    marketsHref: navigation?.marketsHref ?? '/markets',
+    marketsStrip: navigation?.marketsStrip ?? 'India and international markets',
+    marketsHref: navigation?.marketsHref ?? '/',
     headerCtaLabel: bookCall.label,
     headerCtaHref: bookCall.href,
     mobileCtaLabel: navigation?.mobileCtaLabel ?? bookCall.label,

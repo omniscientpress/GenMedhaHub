@@ -21,15 +21,15 @@ function applyTitleTemplate(title: string, template: string): string {
 
 export async function buildPageMetadata(input: PageSeoInput): Promise<Metadata> {
   const [seoDefaults, siteSettings] = await Promise.all([getSeoDefaults(), getSiteSettings()])
-  const template = seoDefaults?.titleTemplate ?? '%s · GenMedha Hub'
-  const siteName = seoDefaults?.siteName ?? siteSettings?.brandName ?? 'GenMedha Hub'
+  const template = seoDefaults?.titleTemplate ?? '%s · GenMedha'
+  const siteName = seoDefaults?.siteName ?? siteSettings?.brandName ?? 'GenMedha'
 
   const title = applyTitleTemplate(input.title, template)
   const description =
     input.description?.trim() ||
     seoDefaults?.defaultMetaDescription ||
     siteSettings?.tagline ||
-    'GenMedha Hub — digital agency.'
+    'GenMedha — digital technology and transformation. Websites, products, mobile, commerce, and intelligent systems.'
 
   let ogImageUrl: string | undefined
   if (isPopulatedMedia(input.ogImage)) {
