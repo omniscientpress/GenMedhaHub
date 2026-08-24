@@ -1,4 +1,3 @@
-// clsx + tailwind-merge: shadcn/ui className composition — standard primitive utility.
 import { clsx, type ClassValue } from 'clsx'
 import { twMerge } from 'tailwind-merge'
 
