@@ -7,7 +7,7 @@ describe('resolveShellContent', () => {
   it('falls back to static nav when CMS globals are absent', () => {
     const shell = resolveShellContent(null, null)
     expect(shell.primaryNav).toEqual(primaryNav)
-    expect(shell.brandName).toBe('GenMedha Hub')
+    expect(shell.brandName).toBe('GenMedha')
     expect(shell.logoUrl).toBeNull()
   })
 

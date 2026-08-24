@@ -39,7 +39,7 @@ export function MobileCtaBar({ shell }: { shell: ShellContent }) {
       role="region"
       aria-label={shell.mobileCtaLabel}
     >
-      <Button variant="cta-primary" className="w-full" asChild onClick={handleClick}>
+      <Button variant="cta-primary" className="btn-gradient w-full rounded-full" asChild onClick={handleClick}>
         <Link href={shell.mobileCtaHref}>{shell.mobileCtaLabel}</Link>
       </Button>
     </div>
