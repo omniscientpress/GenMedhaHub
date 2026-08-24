@@ -5,14 +5,9 @@ out
 .github
 .env*
 !.env.example
-dev.db*
-*.db
-media
 *.log
 tsconfig.tsbuildinfo
 Dockerfile
 .dockerignore
 README.md
 tests
-.vscode
-.idea

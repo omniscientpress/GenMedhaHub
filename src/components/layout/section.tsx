@@ -1,26 +1,16 @@
-import * as React from 'react'
-
 import { cn } from '@/lib/utils'
 
-type SectionProps = React.ComponentProps<'section'> & {
-  spacing?: 'default' | 'sm' | 'lg' | 'none'
-}
-
-const spacingClasses = {
+const spacing = {
   none: '',
-  sm: 'py-8',
-  default: 'py-16',
-  lg: 'py-24',
+  sm: 'py-10',
+  default: 'py-16 md:py-20',
+  lg: 'py-20 md:py-28',
 } as const
 
-function Section({ className, spacing = 'default', ...props }: SectionProps) {
-  return (
-    <section
-      data-slot="section"
-      className={cn(spacingClasses[spacing], className)}
-      {...props}
-    />
-  )
+export function Section({
+  className,
+  spacing: space = 'default',
+  ...props
+}: React.ComponentProps<'section'> & { spacing?: keyof typeof spacing }) {
+  return <section className={cn(spacing[space], className)} {...props} />
 }
-
-export { Section }

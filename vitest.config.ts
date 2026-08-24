@@ -3,10 +3,7 @@ import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
   resolve: {
-    alias: {
-      '@': path.resolve(__dirname, './src'),
-      '@payload-config': path.resolve(__dirname, './src/payload.config.ts'),
-    },
+    alias: { '@': path.resolve(__dirname, './src') },
   },
   test: {
     include: ['tests/**/*.test.ts'],
