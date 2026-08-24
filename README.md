@@ -4,9 +4,9 @@ Digital technology and transformation agency site.
 
 **This is GenMedha.in 2.0** — a greenfield Next.js marketing site. No CMS, no Payload, no database.
 
-The previous GenMedhaHub application (Payload + commerce IA) is superseded. This branch replaces it.
+Canonical repository: **https://github.com/omniscientpress/genmedha-in**
 
-> GitHub did not allow this agent to create a new org repo (`genmedha-in`). When you can: create `omniscientpress/genmedha-in`, add this branch as `main`, and point Dokploy at that repo. Until then, this repository is the 2.0 product.
+The previous [GenMedhaHub](https://github.com/omniscientpress/GenMedhaHub) application (Payload + commerce IA) is superseded. Deploy from `genmedha-in`, not GenMedhaHub.
 
 ## Stack
 
